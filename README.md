@@ -1,7 +1,7 @@
 # 🛒 Projeto LojaBancoDados2
 
 ![SQL](https://img.shields.io/badge/SQL-Database-blue?style=for-the-badge&logo=mysql&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-green?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-%20Completo-green?style=for-the-badge)
 
 Este repositório contém a implementação completa do banco de dados **LojaBancoDados2**, abrangendo desde a modelagem relacional até a automação avançada com Triggers, Procedures e manipulação de dados em formato JSON.
 
