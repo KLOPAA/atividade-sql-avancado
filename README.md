@@ -1,59 +1,55 @@
-# 🛒 Sistema de Gerenciamento LojaBancoDados2
+# 🛒 Projeto LojaBancoDados2
 
-![SQL](https://img.shields.io/badge/SQL-PostgreSQL%20%2F%20MySQL-blue?style=for-the-badge&logo=postgresql)
-![Database](https://img.shields.io/badge/Database-Relational-orange?style=for-the-badge)
+![SQL](https://img.shields.io/badge/SQL-Database-blue?style=for-the-badge&logo=mysql&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-green?style=for-the-badge)
 
-Este projeto consiste na implementação completa de um banco de dados relacional para gerenciamento de vendas, incluindo regras de negócio automatizadas através de triggers, procedures de transações complexas e integração com dados semiestruturados (JSON).
-
-## 📊 Estrutura do Banco de Dados
-
-O banco de dados **LojaBancoDados2** é composto pelas seguintes entidades:
-
-* **Produto:** Registro de itens, descrições e controle de estoque.
-* **Cliente:** Cadastro de consumidores com validação de dados.
-* **Pedido / ItemPedido:** Gestão de vendas e itens vinculados.
-* **Funcionario:** Registro de colaboradores e suas respectivas funções.
-* **Auditoria:** Tabela de log para rastreabilidade de alterações (Data, Tabela, Histórico).
+Este repositório contém a implementação completa do banco de dados **LojaBancoDados2**, abrangendo desde a modelagem relacional até a automação avançada com Triggers, Procedures e manipulação de dados em formato JSON.
 
 ---
 
-## 🛠️ Funcionalidades Implementadas
+## 📋 Escopo do Projeto
 
-### 1. Automação e Auditoria (Triggers)
-Foram desenvolvidas **Triggers** de `INSERT`, `UPDATE` e `DELETE` para as tabelas principais. 
-> Sempre que um dado é alterado, a tabela de **Auditoria** é populada automaticamente, garantindo total controle sobre o histórico do banco.
+O desenvolvimento deste banco de dados seguiu rigorosamente as seguintes etapas:
 
-### 2. Manipulação de Dados (Procedures)
-* **Inserção Simples:** Procedures otimizadas para inserção de dados em `Produto`, `Cliente` e `Funcionario`.
-* **Transações Complexas:** Procedure especial para `Pedido` e `ItemPedido` que utiliza:
-    * **Transactions:** Garante a atomicidade (ou grava tudo, ou não grava nada).
-    * **Cursors:** Para processamento linha a linha dos itens.
-    * **Validations:** Verificação de estoque e integridade antes da finalização.
+### 🛠️ Parte 1: Estrutura e Modelagem
+1. **Criar um database com o nome:** LojaBancoDados2
+2. **Criar as tabelas:**
+    * **Produto** (CodigoProduto, nome, descriacao, qtde_estoque)
+    * **Cliente** (CodigoCliente, nome, email, cpf)
+    * **Pedido** (CodigoPedido, dataPedido, status)
+    * **ItemPedido** (CodigoPedido, CodigoProduto, PrecoVenda, Qtde)
+    * **Funcionario** (CodigoFuncionario, nome, funcao, cidade)
+3. **Criar a tabela Auditoria** (DataModificao, nometabela, historico)
 
-### 3. Integração JSON
-Implementação da tabela **Carrinho** utilizando o tipo de dado `JSON`. 
-* Uso de `JSON_EXTRACT` para transformar dados semiestruturados em informações relacionais, permitindo flexibilidade na montagem do carrinho antes da conversão em pedido formal.
+### ⚙️ Parte 2: Automação e Regras de Negócio
+4. **Criar as triggers:** Insert, Update, Delete para as tabelas (Produto, Cliente, Pedido, ItemPedido, Vendedor)
+5. **Criar uma procedure para cada tabela** para inserir os dados, exceto para Pedido e ItemPedido.
 
-### 4. Inteligência de Dados (Views)
-* **View_Produtos_Mais_Vendidos:** Uma visão simplificada que consolida dados de vendas para identificar rapidamente o desempenho do inventário.
+### 📦 Parte 3: JSON e Lógica Avançada
+6. **Criar a JSON Carrinho** (CodigoProduto, CodigoCliente, CodigoVendedor, Qtde). Aplicar JSON extract.
+7. **Criar um procedure para inserir Pedido e ItemPedido** precisa ter: Transação, Cursor e validações.
+
+### 📊 Parte 4: Análise de Dados
+8. **Criar uma View** para visualizar os Produtos mais vendidos.
 
 ---
 
-## 🚀 Como Executar
+## 🚀 Tecnologias Utilizadas
 
-1.  Certifique-se de ter um ambiente SQL (MySQL 8.0+ ou PostgreSQL) instalado.
-2.  Execute o script de criação do banco:
-    ```sql
-    CREATE DATABASE LojaBancoDados2;
+* **Linguagem:** SQL
+* **Banco de Dados:** MySQL / MariaDB (ou similar)
+* **Recursos Avançados:** Stored Procedures, Triggers, Views, JSON Functions, Cursors e ACID Transactions.
+
+---
+
+## 📂 Como utilizar este repositório
+
+1.  Clone o repositório:
+    ```bash
+    git clone [https://github.com/seu-usuario/LojaBancoDados2.git](https://github.com/seu-usuario/LojaBancoDados2.git)
     ```
-3.  Siga a ordem lógica de criação:
-    * Tabelas → Triggers → Procedures → Views.
+2.  Abra o arquivo `.sql` no seu gerenciador de banco de dados (MySQL Workbench, DBeaver, etc).
+3.  Execute os scripts seguindo a ordem numérica das etapas para garantir a integridade das chaves estrangeiras.
 
 ---
-
-## 📝 Requisitos do Desafio
-- [x] Modelagem das 6 tabelas principais.
-- [x] Sistema de log na tabela Auditoria.
-- [x] Triggers de monitoramento.
-- [x] Extração de dados via JSON.
-- [x] Procedure com controle de transação e cursor.
+⭐ *Desenvolvido para fins de estudo em Banco de Dados Relacionais.*
